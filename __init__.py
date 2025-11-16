@@ -17,13 +17,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     Forward the entry separately to each platform (sensor & climate)
     because async_setup_platforms() is not supported on this HA version.
     """
-    # Forward to sensor platform
+    # Forward to sensor and climate platforms
     hass.async_create_task(
-        hass.config_entries.async_forward_entry_setup(entry, PLATFORMS[0])
-    )
-    # Forward to climate platform
-    hass.async_create_task(
-        hass.config_entries.async_forward_entry_setup(entry, PLATFORMS[1])
+        hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     )
     return True
 
